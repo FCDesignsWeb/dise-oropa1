@@ -1,0 +1,202 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* BODY */
+body {
+  font-family: 'Montserrat', sans-serif;
+  background: radial-gradient(circle at top, #2b1e3f, #140f1f, #000);
+  color: #fff;
+  scroll-behavior: smooth;
+}
+
+/* NAV */
+.nav {
+  position: fixed;
+  width: 100%;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 40px;
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+}
+
+.nav h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  color: #e0c3ff;
+}
+
+.nav a {
+  margin-left: 20px;
+  text-decoration: none;
+  color: #ccc;
+  font-size: 0.9rem;
+  transition: 0.3s;
+}
+
+.nav a:hover {
+  color: #e0c3ff;
+}
+
+/* HERO */
+.hero {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding-top: 80px;
+  text-align: center;
+  position: relative;
+}
+
+.hero h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  color: #e0c3ff;
+}
+
+.hero p {
+  margin: 20px 0 30px;
+  color: #bbb;
+}
+
+/* BOTÓN */
+.btn {
+  padding: 14px 40px;
+  border-radius: 50px;
+  border: 1px solid #e0c3ff;
+  color: #e0c3ff;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  transition: 0.4s;
+}
+
+.btn:hover {
+  background: #e0c3ff;
+  color: #000;
+}
+
+/* EFECTO BRILLO */
+.btn::after {
+  content: "";
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.5), transparent);
+  top: -100%;
+  left: -100%;
+  transform: rotate(25deg);
+}
+
+.btn:hover::after {
+  animation: brillo 0.8s forwards;
+}
+
+@keyframes brillo {
+  to {
+    top: 100%;
+    left: 100%;
+  }
+}
+
+/* GLOW LILA */
+.glow {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(224,195,255,0.3), transparent);
+  filter: blur(80px);
+  animation: mover 6s infinite alternate;
+}
+
+@keyframes mover {
+  from { transform: translate(-50px, -50px); }
+  to { transform: translate(50px, 50px); }
+}
+
+/* PORTFOLIO */
+.portfolio {
+  padding: 100px 40px;
+  text-align: center;
+}
+
+.portfolio h2 {
+  font-family: 'Playfair Display', serif;
+  margin-bottom: 50px;
+  color: #e0c3ff;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+}
+
+.grid img {
+  width: 100%;
+  border-radius: 10px;
+  transition: 0.5s;
+  filter: brightness(90%);
+}
+
+.grid img:hover {
+  transform: scale(1.05);
+  filter: brightness(110%);
+}
+
+/* CONTACTO */
+.contacto {
+  padding: 100px 20px;
+  text-align: center;
+}
+
+.contacto h2 {
+  font-family: 'Playfair Display', serif;
+  color: #e0c3ff;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #777;
+}
+
+/* WHATSAPP */
+.whatsapp {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  padding: 16px;
+  border-radius: 50%;
+  background: #e0c3ff;
+  color: #000;
+  text-decoration: none;
+  font-size: 20px;
+  box-shadow: 0 0 30px rgba(224,195,255,0.8);
+  transition: 0.3s;
+}
+
+.whatsapp:hover {
+  transform: scale(1.1);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .hero h2 {
+    font-size: 2rem;
+  }
+
+  .nav {
+    flex-direction: column;
+    align-items: center;
+  }
+}
